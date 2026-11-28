@@ -39,6 +39,18 @@ Never commit `server/.env`.
 
 ## Put it online
 
+### Netlify (current host)
+
+`netlify.toml` tells Netlify to build the `client` folder, publish `client/dist`, and run the
+contact form as a Netlify Function (`client/netlify/functions/contact.js`, served at `/api/contact`).
+The Express server isn't used on Netlify.
+
+In Netlify > Project configuration > Environment variables, add `SMTP_USER`, `SMTP_PASS`
+(Gmail app password) and `MAIL_TO`, then redeploy. Without them the contact form shows
+"Could not send your message".
+
+### Any Node host
+
 ```powershell
 cd client; npm run build; cd ..\server; npm start
 ```
