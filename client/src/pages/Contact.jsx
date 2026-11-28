@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, Building, CheckCircle, MessageCircle } from 'lucide-react';
 import axios from 'axios';
 import { FIRM, telLink, whatsappLink, mapsLink, mapsEmbed } from '../siteInfo';
+import { InstagramIcon, GoogleIcon } from '../components/SocialLinks';
 
 // Empty in development (Vite forwards /api to the server) and when the server hosts the site.
 // Set VITE_API_URL in client/.env only if the API lives on a different address.
@@ -76,6 +77,12 @@ const Contact = () => {
                             </InfoRow>
                             <InfoRow icon={Building} label="Our Branches">
                                 {FIRM.branches.join(', ')} (Hyderabad)
+                            </InfoRow>
+                            <InfoRow icon={InstagramIcon} label="Instagram">
+                                <a href={FIRM.instagram} target="_blank" rel="noopener noreferrer">{FIRM.instagramHandle}</a>
+                            </InfoRow>
+                            <InfoRow icon={GoogleIcon} label="Google">
+                                <a href={FIRM.googleProfile} target="_blank" rel="noopener noreferrer">View our Google Business Profile</a>
                             </InfoRow>
                         </div>
                     </motion.div>

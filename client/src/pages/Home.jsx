@@ -1,20 +1,20 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, BarChart3, ShieldCheck, Building2, UserSquare2, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { FIRM, telLink } from '../siteInfo';
+import { FIRM, SERVICES, telLink } from '../siteInfo';
 
 const highlights = [
     { icon: <BarChart3 />, title: 'Audits', desc: 'Statutory, tax and internal audits for businesses of all sizes.' },
     { icon: <ShieldCheck />, title: 'Tax & TDS', desc: 'Income tax and TDS return filing for individuals, firms and companies.' },
     { icon: <Building2 />, title: 'Registrations', desc: 'GST, MSME (Udyam), company, firm and trademark registrations.' },
-    { icon: <UserSquare2 />, title: 'Certification & Advisory', desc: 'Net worth certificates, loan documentation and compliance guidance.' },
+    { icon: <UserSquare2 />, title: 'Loans & Certification', desc: 'Loan processing, project reports, net worth certificates and digital signatures.' },
 ];
 
 // Plain facts about the firm (see the note on ICAI guidelines in the README).
 const facts = [
     { value: '15+', label: 'Years in Practice' },
     { value: `${FIRM.branches.length + 1}`, label: 'Offices' },
-    { value: '15', label: 'Service Areas' },
+    { value: `${SERVICES.length}`, label: 'Services' },
 ];
 
 const fadeUp = (delay = 0) => ({

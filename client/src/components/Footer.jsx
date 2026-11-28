@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Landmark, Phone, Mail, MapPin } from 'lucide-react';
 import { FIRM, NAV_LINKS, telLink, mapsLink } from '../siteInfo';
+import SocialLinks from './SocialLinks';
 
 const Footer = () => (
     <footer className="footer">
@@ -13,6 +14,7 @@ const Footer = () => (
                 <p className="muted footer-about">
                     {FIRM.tagline} offering audit, taxation, registration and compliance services.
                 </p>
+                <SocialLinks />
             </div>
 
             <div>
