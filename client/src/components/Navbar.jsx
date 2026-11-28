@@ -1,55 +1,60 @@
-import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import { Landmark, Menu, X } from 'lucide-react';
+import { FIRM, NAV_LINKS } from '../siteInfo';
 
 const Navbar = () => {
-    const [isOpen, setIsOpen] = React.useState(false);
-    const location = useLocation();
+    const [isOpen, setIsOpen] = useState(false);
+    const close = () => setIsOpen(false);
 
-    const navLinks = [
-        { name: 'Home', path: '/' },
-        { name: 'Services', path: '/services' },
-        { name: 'About', path: '/about' },
-        { name: 'Contact', path: '/contact' },
-    ];
+    // Stop the page behind the open menu from scrolling.
+    useEffect(() => {
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+        return () => { document.body.style.overflow = ''; };
+    }, [isOpen]);
 
     return (
-        <nav className="glass" style={{ position: 'fixed', width: '100%', zIndex: 1000, top: 0 }}>
-            <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: '80px' }}>
-                <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: '800', fontSize: '1.5rem', color: 'var(--accent)' }}>
-                    <Landmark size={32} />
-                    <span>Jagruthi & Associates</span>
+        <nav className="navbar glass">
+            <div className="container navbar-inner">
+                <Link to="/" onClick={close} className="brand" aria-label={`${FIRM.name} home`}>
+                    <Landmark size={30} aria-hidden="true" />
+                    <span>{FIRM.name}</span>
                 </Link>
 
-                {/* Desktop Menu */}
-                <div style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>
-                    <ul style={{ display: 'flex', gap: '2rem' }}>
-                        {navLinks.map((link) => (
-                            <li key={link.name}>
-                                <Link
-                                    to={link.path}
-                                    style={{
-                                        fontWeight: '500',
-                                        color: location.pathname === link.path ? 'var(--accent)' : 'var(--text-main)',
-                                        position: 'relative'
-                                    }}
-                                >
-                                    {link.name}
-                                    {location.pathname === link.path && (
-                                        <div style={{ position: 'absolute', bottom: '-4px', left: 0, width: '100%', height: '2px', backgroundColor: 'var(--accent)' }}></div>
-                                    )}
-                                </Link>
+                <div className="nav-desktop">
+                    <ul className="nav-links">
+                        {NAV_LINKS.map((link) => (
+                            <li key={link.path}>
+                                <NavLink to={link.path} end className="nav-link">{link.name}</NavLink>
                             </li>
                         ))}
                     </ul>
                     <Link to="/contact" className="btn btn-primary">Get Consultation</Link>
                 </div>
 
-                {/* Mobile Toggle (Simplified for now) */}
-                <div style={{ display: 'none' }}>
-                    {/* Add mobile menu logic here if needed */}
-                </div>
+                <button
+                    className="nav-toggle"
+                    onClick={() => setIsOpen((o) => !o)}
+                    aria-label={isOpen ? 'Close menu' : 'Open menu'}
+                    aria-expanded={isOpen}
+                    aria-controls="mobile-menu"
+                >
+                    {isOpen ? <X size={28} /> : <Menu size={28} />}
+                </button>
             </div>
+
+            {isOpen && (
+                <div id="mobile-menu" className="nav-mobile">
+                    <ul>
+                        {NAV_LINKS.map((link) => (
+                            <li key={link.path}>
+                                <NavLink to={link.path} end onClick={close} className="nav-link">{link.name}</NavLink>
+                            </li>
+                        ))}
+                    </ul>
+                    <Link to="/contact" onClick={close} className="btn btn-primary btn-block">Get Consultation</Link>
+                </div>
+            )}
         </nav>
     );
 };
