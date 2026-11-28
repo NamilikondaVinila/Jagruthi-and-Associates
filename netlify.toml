@@ -1,0 +1,15 @@
+# Netlify settings. The website lives in the "client" folder.
+[build]
+  base = "client"
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Let page links like /services and /contact work when opened directly or refreshed.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
